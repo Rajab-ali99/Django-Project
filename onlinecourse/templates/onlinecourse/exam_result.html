@@ -1,15 +1,83 @@
+
 {% extends "onlinecourse/base.html" %}
+
 {% block title %}Exam Result{% endblock %}
+
 {% block content %}
-<div class="card shadow-sm mb-4"><div class="card-body text-center py-4">
-{% if passed %}<h1 class="text-success">Congratulations!</h1><p class="lead">You successfully passed the exam.</p>
-{% else %}<h1 class="text-danger">Keep practicing!</h1><p class="lead">Review the answers and try again.</p>{% endif %}
-<p class="h3">{{ submission.score }} / {{ submission.total_marks }}</p><p>Score: <strong>{{ submission.percentage }}%</strong></p>
-<p class="text-muted">{{ submission.course.name }}</p></div></div>
-<div class="card shadow-sm"><div class="card-header bg-white"><h2 class="h4 mb-0">Exam results</h2></div><div class="card-body">
-{% for item in question_results %}<div class="border-bottom pb-3 mb-3"><h3 class="h6">{{ forloop.counter }}. {{ item.question.prompt }}</h3>
-<p>Your answer: {% if item.selected %}{{ item.selected.text }}{% else %}<em>Not answered</em>{% endif %}</p>
-<p class="mb-0">Correct answer: {% if item.correct %}<strong>{{ item.correct.text }}</strong>{% else %}Not configured{% endif %}
-{% if item.is_correct %}<span class="badge bg-success">Correct</span>{% else %}<span class="badge bg-danger">Incorrect</span>{% endif %}</p></div>{% endfor %}
-<a class="btn btn-outline-primary" href="{% url 'course_details' submission.course.id %}">Back to course</a>
-</div></div>{% endblock %}
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body text-center py-4">
+
+        {% if passed %}
+            <h1 class="text-success">Congratulations!</h1>
+            <p class="lead">You successfully passed the exam.</p>
+        {% else %}
+            <h1 class="text-danger">Keep practicing!</h1>
+            <p class="lead">Review your answers and try again.</p>
+        {% endif %}
+
+        <h2>{{ submission.score }} / {{ submission.total_marks }}</h2>
+
+        <p>
+            Score:
+            <strong>{{ submission.percentage }}%</strong>
+        </p>
+
+        <p>{{ submission.course.name }}</p>
+
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white">
+        <h2 class="h4">Exam Results</h2>
+    </div>
+
+    <div class="card-body">
+
+        {% for item in question_results %}
+
+            <div class="border-bottom pb-3 mb-3">
+
+                <h3 class="h6">
+                    {{ forloop.counter }}.
+                    {{ item.question.question_text }}
+                </h3>
+
+                <p>
+                    Your answer:
+                    {% if item.selected %}
+                        {{ item.selected.text }}
+                    {% else %}
+                        Not answered
+                    {% endif %}
+                </p>
+
+                <p>
+                    Correct answer:
+                    {% if item.correct %}
+                        <strong>{{ item.correct.text }}</strong>
+                    {% else %}
+                        Not configured
+                    {% endif %}
+                </p>
+
+                {% if item.is_correct %}
+                    <span class="badge bg-success">Correct</span>
+                {% else %}
+                    <span class="badge bg-danger">Incorrect</span>
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+        <a class="btn btn-primary"
+           href="{% url 'course_details' submission.course.id %}">
+            Back to Course
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

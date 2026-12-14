@@ -1,0 +1,18 @@
+{% extends "onlinecourse/base.html" %}
+{% block title %}{{ course.name }}{% endblock %}
+{% block content %}
+<div class="card shadow-sm mb-4"><div class="card-body"><h1 class="h2">{{ course.name }}</h1>
+<p class="text-muted">{{ course.description }}</p>{% if course.instructor %}<p><b>Instructor:</b> {{ course.instructor.name }}</p>{% endif %}</div></div>
+<section class="card shadow-sm mb-4"><div class="card-header bg-white"><h2 class="h4 mb-0">Course lessons</h2></div>
+<div class="list-group list-group-flush">{% for lesson in course.lessons.all %}
+<div class="list-group-item"><h3 class="h6">{{ forloop.counter }}. {{ lesson.title }}</h3><p class="mb-0">{{ lesson.content }}</p></div>
+{% empty %}<div class="list-group-item text-muted">No lessons have been added yet.</div>{% endfor %}</div></section>
+<section class="card shadow-sm"><div class="card-header bg-primary text-white"><h2 class="h4 mb-0">Course assessment</h2></div><div class="card-body">
+{% if course.questions.exists %}<p class="text-muted">Answer all questions, then submit your exam.</p>
+<form method="post" action="{% url 'submit_exam' course.id %}">{% csrf_token %}
+{% for field in exam_form %}<fieldset class="mb-4"><legend class="fs-6 fw-semibold">{{ forloop.counter }}. {{ field.label }}</legend>
+{% for radio in field %}<div class="form-check mb-2">{{ radio.tag }}<label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label></div>{% endfor %}
+{% if field.errors %}<div class="text-danger">{{ field.errors }}</div>{% endif %}</fieldset>{% endfor %}
+<button class="btn btn-primary" type="submit">Submit exam</button></form>
+{% else %}<p>No exam questions are available yet.</p>{% endif %}</div></section>
+{% endblock %}
